@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Mini calcultrice</h1>
+<div class="calculatrice">
+
+    <div class="calcul">
+    
+        <input type="number" id="demo1" placeholder="Entrer le 1er nombre : ">
+        
+        <input type="number" id="demo2" placeholder="Entrer le 2eme nombre : ">
+        
+      
+       <div class="operations">
+        <button onclick="sum()">+</button>
+        <button onclick="sous()">-</button>
+        <button onclick="mul()">*</button>
+        <button onclick="div()">/</button>
+       </div>
+
+       <p id="resultat">
+            Résultat : 
+       </p>
+    </div>
+</div>
+
+<script>
+  function sum() {
+    let input1 = document.getElementById('demo1');
+    let input2 = document.getElementById('demo2');
+    
+    if (input1.value.trim() === "" || input2.value.trim() === "") {
+        alert("⚠️ Veuillez remplir les deux champs !");
+        return;
+    }
+    
+    let num1 = Number(input1.value);
+    let num2 = Number(input2.value);
+   
+    
+    let resultat = num1 + num2;
+    document.getElementById('resultat').textContent = 
+        'La somme de ' + num1 + ' et ' + num2 + ' est ' + resultat;
+}
+
+function sous() {
+    let input1 = document.getElementById('demo1');
+    let input2 = document.getElementById('demo2');
+    
+    if (input1.value.trim() === "" || input2.value.trim() === "") {
+        alert("⚠️ Veuillez remplir les deux champs !");
+        return;
+    }
+    
+    let num1 = Number(input1.value);
+    let num2 = Number(input2.value);
+    
+    
+    
+    let resultat = num1 - num2;
+    document.getElementById('resultat').textContent = 
+        'La soustraction de ' + num1 + ' et ' + num2 + ' est ' + resultat;
+}
+
+function mul() {
+    let input1 = document.getElementById('demo1');
+    let input2 = document.getElementById('demo2');
+    
+    
+    
+    let num1 = Number(input1.value);
+    let num2 = Number(input2.value);
+    
+    if (isNaN(num1) || isNaN(num2)) {
+        alert("⚠️ Veuillez entrer des nombres valides !");
+        return;
+    }
+    
+    let resultat = num1 * num2;
+    document.getElementById('resultat').textContent = 
+        'La multiplication de ' + num1 + ' et ' + num2 + ' est ' + resultat;
+}
+
+function div() {
+    let input1 = document.getElementById('demo1');
+    let input2 = document.getElementById('demo2');
+    
+    if (input1.value.trim() === "" || input2.value.trim() === "") {
+        alert("⚠️ Veuillez remplir les deux champs !");
+        return;
+    }
+    
+    let num1 = Number(input1.value);
+    let num2 = Number(input2.value);
+    
+    
+    
+    if (num2 === 0) {
+        alert("❌ Division par zéro impossible !");
+        return;
+    }
+    
+    let resultat = num1 / num2;
+    document.getElementById('resultat').textContent = 
+        'La division de ' + num1 + ' par ' + num2 + ' est ' + resultat;
+}
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
